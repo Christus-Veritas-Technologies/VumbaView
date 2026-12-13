@@ -1,5 +1,5 @@
-import { Container } from "@/components/marketing/container";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { Section } from "@/components/marketing/section";
 import { Reveal } from "@/components/motion/reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 
@@ -26,28 +26,35 @@ function initials(name: string) {
 
 export function LeadershipHighlight() {
   return (
-    <section className="bg-secondary/40 py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Our Leadership"
-            title="The team behind"
-            accent="every VumbaView learner"
-          />
-        </Reveal>
-        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {leaders.map((leader) => (
-            <StaggerItem key={leader.name} className="flex flex-col items-center gap-3 text-center">
-              <div className="flex size-28 items-center justify-center rounded-full bg-primary/10 text-2xl font-bold text-primary">
-                {initials(leader.name)}
-              </div>
-              <h3 className="text-sm font-semibold text-foreground">{leader.name}</h3>
-              <p className="text-xs text-muted-foreground">{leader.title}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Container>
-    </section>
+    <Section tone="tint" containerClassName="flex flex-col gap-14">
+      <Reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Our Leadership"
+          title="The team behind"
+          accent="every VumbaView learner"
+        />
+      </Reveal>
+      <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {leaders.map((leader) => (
+          <StaggerItem
+            key={leader.name}
+            className="group flex flex-col items-center gap-5 rounded-3xl border border-border bg-card px-6 py-10 text-center transition-transform duration-500 ease-out hover:-translate-y-1.5"
+          >
+            <div className="relative flex size-24 items-center justify-center rounded-full bg-deep font-display text-3xl text-deep-foreground italic">
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full ring-1 ring-accent/0 ring-offset-4 ring-offset-card transition-all duration-500 group-hover:ring-accent"
+              />
+              {initials(leader.name)}
+            </div>
+            <div className="flex flex-col gap-1">
+              <h3 className="font-display text-xl tracking-tight text-foreground">{leader.name}</h3>
+              <p className="text-sm text-muted-foreground">{leader.title}</p>
+            </div>
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
+    </Section>
   );
 }

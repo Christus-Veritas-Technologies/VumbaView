@@ -1,1 +1,63 @@
 @import "@vva/ui/globals.css";
+
+/*
+ * Site-level design tokens layered on top of the shared @vva/ui theme.
+ * The palette stays the school's deep teal + amber; these only add a
+ * fixed "deep" brand surface (used for hero overlays, CTA panels and the
+ * footer in both themes), proper font wiring, and a few motion utilities.
+ */
+:root {
+  --deep: oklch(0.275 0.046 192.5);
+  --deep-foreground: oklch(0.98 0.01 90);
+}
+
+.dark {
+  --deep: oklch(0.215 0.036 193);
+  --deep-foreground: oklch(0.97 0.01 90);
+  /* Cards were pure white in dark mode, which made light body text vanish. */
+  --card: oklch(0.2 0.025 195);
+  --card-foreground: oklch(0.95 0.01 90);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-deep: var(--deep);
+  --color-deep-foreground: var(--deep-foreground);
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 40%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee {
+    animation: none;
+  }
+}

@@ -1,6 +1,8 @@
 "use client";
 
-import { Container } from "@/components/marketing/container";
+import { field } from "@/components/marketing/form-styles";
+import { ArrowBadge, pill } from "@/components/marketing/pill";
+import { Section } from "@/components/marketing/section";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { submitContactMessage } from "@/lib/api";
@@ -9,6 +11,7 @@ import { Button } from "@vva/ui/components/button";
 import { Input } from "@vva/ui/components/input";
 import { Label } from "@vva/ui/components/label";
 import { Textarea } from "@vva/ui/components/textarea";
+import { cn } from "@vva/ui/lib/utils";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -74,22 +77,21 @@ export function ContactForm() {
   }
 
   return (
-    <section className="py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Get In Touch"
-            title="Send us a"
-            accent="message"
-          />
-        </Reveal>
+    <Section containerClassName="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal className="lg:sticky lg:top-28 lg:self-start">
+        <SectionHeading
+          eyebrow="Get In Touch"
+          title="Send us a"
+          accent="message"
+          description="Questions about fees, transport, uniforms or anything else? Write to us and we'll reply within 2 working days."
+        />
+      </Reveal>
 
-        <Reveal delay={0.1} className="mx-auto w-full max-w-2xl">
+      <Reveal delay={0.1}>
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="flex flex-col gap-5 rounded-3xl border border-border bg-card p-8"
+          className="relative flex flex-col gap-5 rounded-3xl border border-border bg-card p-6 shadow-[0_30px_80px_-50px] shadow-deep/50 sm:p-10"
         >
           {/* Honeypot: invisible to real users, often auto-filled by bots. */}
           <div
@@ -110,65 +112,65 @@ export function ContactForm() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="contact-name">Your Name</Label>
+              <Label htmlFor="contact-name" className={field.label}>Your Name</Label>
               <Input
                 id="contact-name"
-                className="h-11 rounded-xl text-sm"
+                className={field.input}
                 value={values.name}
                 onChange={(event) => handleChange("name", event.target.value)}
                 aria-invalid={Boolean(errors.name)}
               />
-              {errors.name ? <p className="text-xs text-destructive">{errors.name}</p> : null}
+              {errors.name ? <p className={field.error}>{errors.name}</p> : null}
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label htmlFor="contact-phone">Phone Number</Label>
+              <Label htmlFor="contact-phone" className={field.label}>Phone Number</Label>
               <Input
                 id="contact-phone"
                 type="tel"
-                className="h-11 rounded-xl text-sm"
+                className={field.input}
                 value={values.phone}
                 onChange={(event) => handleChange("phone", event.target.value)}
                 aria-invalid={Boolean(errors.phone)}
               />
-              {errors.phone ? <p className="text-xs text-destructive">{errors.phone}</p> : null}
+              {errors.phone ? <p className={field.error}>{errors.phone}</p> : null}
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="contact-subject">Subject</Label>
+            <Label htmlFor="contact-subject" className={field.label}>Subject</Label>
             <Input
               id="contact-subject"
-              className="h-11 rounded-xl text-sm"
+              className={field.input}
               value={values.subject}
               onChange={(event) => handleChange("subject", event.target.value)}
               aria-invalid={Boolean(errors.subject)}
             />
-            {errors.subject ? <p className="text-xs text-destructive">{errors.subject}</p> : null}
+            {errors.subject ? <p className={field.error}>{errors.subject}</p> : null}
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="contact-message">Message</Label>
+            <Label htmlFor="contact-message" className={field.label}>Message</Label>
             <Textarea
               id="contact-message"
-              className="min-h-32 rounded-xl text-sm"
+              className={field.textarea}
               value={values.message}
               onChange={(event) => handleChange("message", event.target.value)}
               aria-invalid={Boolean(errors.message)}
             />
-            {errors.message ? <p className="text-xs text-destructive">{errors.message}</p> : null}
+            {errors.message ? <p className={field.error}>{errors.message}</p> : null}
           </div>
 
           <Button
             type="submit"
             disabled={submitting}
-            className="h-12 self-start rounded-full bg-primary px-8 text-base text-primary-foreground hover:bg-primary/90"
+            className={cn(pill.base, pill.deep, pill.withBadge, "mt-1 self-start")}
           >
             {submitting ? "Sending…" : "Send Message"}
+            <ArrowBadge tone="deep" className={submitting ? "animate-pulse" : undefined} />
           </Button>
         </form>
-        </Reveal>
-      </Container>
-    </section>
+      </Reveal>
+    </Section>
   );
 }

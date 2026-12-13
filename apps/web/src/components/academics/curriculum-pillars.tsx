@@ -1,8 +1,8 @@
-import { Container } from "@/components/marketing/container";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { Section } from "@/components/marketing/section";
+import { ParallaxImage } from "@/components/motion/parallax-image";
 import { Reveal } from "@/components/motion/reveal";
 import { images } from "@/lib/images";
-import Image from "next/image";
 
 const pillars = [
   {
@@ -21,33 +21,35 @@ const pillars = [
 
 export function CurriculumPillars() {
   return (
-    <section className="bg-secondary/40 py-20 sm:py-28">
-      <Container className="grid items-center gap-12 lg:grid-cols-2">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-          <Image
-            src={images.teacherLecturing.src}
-            alt={images.teacherLecturing.alt}
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </Reveal>
-        <Reveal delay={0.15} className="flex flex-col gap-8">
-          <SectionHeading
-            eyebrow="Curriculum Pillars"
-            title="More than"
-            accent="exam results"
-          />
-          <div className="flex flex-col gap-6">
-            {pillars.map((pillar) => (
-              <div key={pillar.title}>
-                <h3 className="text-base font-semibold text-primary">{pillar.title}</h3>
+    <Section tone="tint" containerClassName="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <Reveal className="relative aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[4/3] lg:aspect-[4/5]">
+        <ParallaxImage
+          src={images.teacherLecturing.src}
+          alt={images.teacherLecturing.alt}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+      </Reveal>
+      <Reveal delay={0.15} className="flex flex-col gap-10">
+        <SectionHeading eyebrow="Curriculum Pillars" title="More than" accent="exam results" />
+        <ol className="flex flex-col">
+          {pillars.map((pillar, index) => (
+            <li
+              key={pillar.title}
+              className="group flex gap-6 border-t border-border py-6 last:border-b"
+            >
+              <span className="pt-1 font-display text-sm text-muted-foreground italic tabular-nums">
+                0{index + 1}
+              </span>
+              <div className="flex flex-col gap-2">
+                <h3 className="font-display text-2xl tracking-tight text-foreground transition-transform duration-500 ease-out group-hover:translate-x-1">
+                  {pillar.title}
+                </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{pillar.body}</p>
               </div>
-            ))}
-          </div>
-        </Reveal>
-      </Container>
-    </section>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </Section>
   );
 }

@@ -1,39 +1,43 @@
-import { Container } from "@/components/marketing/container";
+import { pill } from "@/components/marketing/pill";
+import { Section } from "@/components/marketing/section";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { contactInfo } from "@/lib/site-config";
+import { cn } from "@vva/ui/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
 export function LocationMap() {
   return (
-    <section className="bg-secondary/40 py-20 sm:py-28">
-      <Container className="flex flex-col gap-10">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Find Us"
-            title="Find us in"
-            accent="Mutare, Manicaland"
+    <Section tone="tint" className="mt-14" containerClassName="flex flex-col gap-10">
+      <Reveal className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeading eyebrow="Find Us" title="Find us in" accent="Mutare, Manicaland" />
+        <a
+          href={contactInfo.mapLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            pill.base,
+            pill.outline,
+            "group inline-flex shrink-0 items-center border bg-background dark:bg-background",
+          )}
+        >
+          Open in Google Maps
+          <ArrowUpRight
+            className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
           />
-        </Reveal>
-        <Reveal delay={0.15} className="flex flex-col gap-3">
-          <div className="overflow-hidden rounded-3xl border border-border">
-            <iframe
-              src={contactInfo.mapEmbedSrc}
-              title="Map showing VumbaView Academy location in Mutare"
-              className="h-96 w-full"
-              loading="lazy"
-            />
-          </div>
-          <a
-            href={contactInfo.mapLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-center text-sm font-medium text-primary hover:underline"
-          >
-            Open in Google Maps
-          </a>
-        </Reveal>
-      </Container>
-    </section>
+        </a>
+      </Reveal>
+      <Reveal delay={0.12}>
+        <div className="overflow-hidden rounded-3xl bg-card p-2 shadow-[0_30px_80px_-50px] shadow-deep/50">
+          <iframe
+            src={contactInfo.mapEmbedSrc}
+            title="Map showing VumbaView Academy location in Mutare"
+            className="h-[26rem] w-full rounded-[1.25rem] grayscale-[35%] transition-[filter] duration-700 hover:grayscale-0"
+            loading="lazy"
+          />
+        </div>
+      </Reveal>
+    </Section>
   );
 }

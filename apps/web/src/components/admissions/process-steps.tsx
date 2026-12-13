@@ -1,4 +1,4 @@
-import { Container } from "@/components/marketing/container";
+import { Section } from "@/components/marketing/section";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
@@ -7,53 +7,59 @@ import { FileText, MessagesSquare, Search, UserCheck } from "lucide-react";
 const steps = [
   {
     icon: FileText,
-    title: "1. Submit Your Inquiry",
+    title: "Submit Your Inquiry",
     body: "Complete the admissions inquiry form below with your child's details and the level you're applying for.",
   },
   {
     icon: MessagesSquare,
-    title: "2. Admissions Call",
+    title: "Admissions Call",
     body: "Our admissions team contacts you within 3 working days to discuss your child's needs and answer questions.",
   },
   {
     icon: Search,
-    title: "3. Assessment & Tour",
+    title: "Assessment & Tour",
     body: "Your child sits a short placement assessment and your family is invited for a guided campus tour.",
   },
   {
     icon: UserCheck,
-    title: "4. Offer & Enrollment",
+    title: "Offer & Enrollment",
     body: "Successful applicants receive an offer letter and enrollment pack, with a deposit to confirm the place.",
   },
 ] as const;
 
 export function ProcessSteps() {
   return (
-    <section className="py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="How It Works"
-            title="Four steps to"
-            accent="joining VumbaView"
-          />
-        </Reveal>
-        <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step) => (
-            <StaggerItem
-              key={step.title}
-              className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-6"
-            >
-              <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <step.icon className="size-5" aria-hidden="true" />
+    <Section containerClassName="flex flex-col gap-14">
+      <Reveal>
+        <SectionHeading eyebrow="How It Works" title="Four steps to" accent="joining VumbaView" />
+      </Reveal>
+      <StaggerGroup className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {/* Thin rail joining the step numbers on wide screens. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-7 right-[12%] left-[12%] hidden h-px bg-gradient-to-r from-transparent via-border to-transparent lg:block"
+        />
+        {steps.map((step, index) => (
+          <StaggerItem key={step.title} className="group relative flex flex-col gap-5">
+            <div className="flex items-center gap-4">
+              <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full bg-deep font-display text-xl text-deep-foreground italic ring-8 ring-background transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
+              <step.icon
+                className="size-5 text-muted-foreground transition-colors duration-300 group-hover:text-primary dark:group-hover:text-accent"
+                aria-hidden="true"
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="font-display text-xl text-foreground">
+                <span className="sr-only">Step {index + 1}: </span>
+                {step.title}
+              </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Container>
-    </section>
+            </div>
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
+    </Section>
   );
 }

@@ -28,12 +28,12 @@ export function InquiryDialog({ trigger }: InquiryDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
-      <DialogContent className="max-w-xl rounded-3xl border border-border bg-card p-6 sm:p-8">
-        <DialogHeader className="mb-6">
-          <DialogTitle className="text-2xl font-bold">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto rounded-[2rem] border border-border bg-card p-6 shadow-2xl sm:p-9">
+        <DialogHeader className="mb-6 gap-2">
+          <DialogTitle className="font-display text-3xl leading-tight font-normal tracking-tight">
             Start your child&apos;s VumbaView journey
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-sm leading-relaxed">
             Tell us a little about your child and we&apos;ll be in touch to guide you through the
             next steps.
           </DialogDescription>

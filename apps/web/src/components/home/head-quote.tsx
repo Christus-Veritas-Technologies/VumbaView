@@ -1,7 +1,7 @@
 import { Container } from "@/components/marketing/container";
+import { Eyebrow } from "@/components/marketing/eyebrow";
 import { Reveal } from "@/components/motion/reveal";
 import { schoolFacts } from "@/lib/site-config";
-import { Quote } from "lucide-react";
 
 // No individual staff headshot exists yet, so this uses an initials badge
 // rather than a real student photo — those are real candid group photos of
@@ -21,25 +21,33 @@ export function HeadQuote() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <Reveal className="grid items-center gap-10 rounded-3xl bg-primary px-8 py-12 text-primary-foreground sm:px-12 lg:grid-cols-[auto_1fr] lg:gap-16">
-          <div className="mx-auto flex size-32 shrink-0 items-center justify-center rounded-full bg-accent text-3xl font-bold text-accent-foreground ring-4 ring-white/20 sm:size-40 sm:text-4xl">
-            {initials(schoolFacts.headOfSchool.name)}
-          </div>
-          <div className="flex flex-col gap-4">
-            <Quote className="size-8 text-accent" aria-hidden="true" />
-            <p className="text-xl leading-relaxed font-medium sm:text-2xl">
-              &ldquo;We tell every new family the same thing: VumbaView is not the easiest
-              school, but it is the most caring. We hold our students to a high standard
-              because Mutare and Zimbabwe will hold them to one too — and we want them
-              ready.&rdquo;
+        <Reveal className="mx-auto flex max-w-4xl flex-col items-center gap-10 text-center">
+          <Eyebrow>From the Head of School</Eyebrow>
+          <figure className="flex flex-col items-center gap-10">
+          <blockquote className="relative">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 font-display text-[9rem] leading-none text-accent/30 select-none"
+            >
+              &ldquo;
+            </span>
+            <p className="relative font-display text-2xl leading-snug tracking-tight text-foreground text-balance sm:text-4xl sm:leading-[1.2]">
+              We tell every new family the same thing: VumbaView is not the easiest school, but it
+              is <em className="text-primary italic dark:text-accent">the most caring.</em> We hold
+              our students to a high standard because Mutare and Zimbabwe will hold them to one too
+              — and we want them ready.
             </p>
-            <div>
-              <p className="font-semibold">{schoolFacts.headOfSchool.name}</p>
-              <p className="text-sm text-primary-foreground/70">
-                {schoolFacts.headOfSchool.title}
-              </p>
-            </div>
-          </div>
+          </blockquote>
+          <figcaption className="flex items-center gap-4">
+            <span className="flex size-14 items-center justify-center rounded-full bg-deep font-display text-xl text-deep-foreground italic ring-4 ring-accent/30">
+              {initials(schoolFacts.headOfSchool.name)}
+            </span>
+            <span className="flex flex-col text-left">
+              <span className="font-semibold text-foreground">{schoolFacts.headOfSchool.name}</span>
+              <span className="text-sm text-muted-foreground">{schoolFacts.headOfSchool.title}</span>
+            </span>
+          </figcaption>
+          </figure>
         </Reveal>
       </Container>
     </section>

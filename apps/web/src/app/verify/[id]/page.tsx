@@ -50,11 +50,11 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
               <XCircle className="size-7" aria-hidden="true" />
             </span>
             <Eyebrow>Receipt Verification</Eyebrow>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h1 className="font-display text-3xl tracking-tight text-foreground sm:text-4xl">
               {result.status === 404 ? "Receipt Not Found" : "Verification Unavailable"}
             </h1>
             <p className="text-sm leading-relaxed text-muted-foreground">{result.message}</p>
-            <Button render={<Link href="/" />} className="mt-2 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90">
+            <Button render={<Link href="/" />} className="mt-2 h-11 rounded-full bg-deep px-6 text-sm text-deep-foreground md:text-sm hover:bg-deep/90">
               Return Home
             </Button>
           </div>
@@ -75,15 +75,15 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             <CheckCircle2 className="size-7" aria-hidden="true" />
           </span>
           <Eyebrow>Receipt Verification</Eyebrow>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Payment Verified</h1>
+          <h1 className="font-display text-3xl tracking-tight text-foreground sm:text-4xl">Payment Verified</h1>
           <p className="text-sm leading-relaxed text-muted-foreground">
             This receipt was issued by {payment.schoolName} and matches our records.
           </p>
         </div>
 
-        <div className="mx-auto mt-8 w-full max-w-md rounded-none bg-card ring-1 ring-foreground/10">
+        <div className="mx-auto mt-8 w-full max-w-md overflow-hidden rounded-3xl border border-border bg-card shadow-[0_30px_80px_-50px] shadow-deep/50">
           <div className="flex items-center gap-3 border-b border-border px-6 py-5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-deep font-display text-sm text-accent italic">
               VV
             </span>
             <div className="flex flex-col">

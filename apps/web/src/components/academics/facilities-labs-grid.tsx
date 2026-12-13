@@ -1,5 +1,5 @@
-import { Container } from "@/components/marketing/container";
 import { SectionHeading } from "@/components/marketing/section-heading";
+import { Section } from "@/components/marketing/section";
 import { Reveal } from "@/components/motion/reveal";
 import { StaggerGroup, StaggerItem } from "@/components/motion/stagger";
 import { Atom, Dumbbell, Laptop, Library, Microscope, Palette } from "lucide-react";
@@ -15,30 +15,28 @@ const facilities = [
 
 export function FacilitiesLabsGrid() {
   return (
-    <section className="py-20 sm:py-28">
-      <Container className="flex flex-col gap-12">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Facilities"
-            title="Spaces that support"
-            accent="every subject"
-          />
-        </Reveal>
-        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {facilities.map((facility) => (
-            <StaggerItem
-              key={facility.label}
-              className="flex items-center gap-4 rounded-3xl border border-border bg-card p-6"
-            >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <facility.icon className="size-5" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-semibold text-foreground">{facility.label}</span>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Container>
-    </section>
+    <Section containerClassName="flex flex-col gap-14">
+      <Reveal>
+        <SectionHeading
+          align="center"
+          eyebrow="Facilities"
+          title="Spaces that support"
+          accent="every subject"
+        />
+      </Reveal>
+      <StaggerGroup className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {facilities.map((facility) => (
+          <StaggerItem
+            key={facility.label}
+            className="group flex items-center justify-between gap-4 rounded-3xl border border-border bg-card p-6 transition-[background-color,color,border-color] duration-500 hover:border-deep hover:bg-deep hover:text-deep-foreground"
+          >
+            <span className="font-display text-xl tracking-tight">{facility.label}</span>
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-all duration-500 group-hover:rotate-[-10deg] group-hover:bg-accent group-hover:text-accent-foreground dark:text-accent">
+              <facility.icon className="size-5" aria-hidden="true" />
+            </span>
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
+    </Section>
   );
 }
