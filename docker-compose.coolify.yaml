@@ -35,7 +35,7 @@ services:
       DATABASE_URL: postgresql://vva:${SERVICE_PASSWORD_POSTGRES}@db:5432/vva
       DIRECT_URL: postgresql://vva:${SERVICE_PASSWORD_POSTGRES}@db:5432/vva
       JWT_SECRET: ${SERVICE_PASSWORD_64_JWT}
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3001}
+      CORS_ORIGIN: ${CORS_ORIGIN:-https://www.vumbaviewacademy.co.zw}
       ADMIN_WHATSAPP_NUMBER: ${ADMIN_WHATSAPP_NUMBER:-}
       NODE_ENV: production
       PORT: "3000"
@@ -57,7 +57,7 @@ services:
       context: .
       dockerfile: apps/web/Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.vumbaviewacademy.co.zw}
     restart: unless-stopped
     environment:
       NODE_ENV: production
