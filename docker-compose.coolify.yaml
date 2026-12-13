@@ -1,0 +1,75 @@
+# Production stack for Coolify (Docker Compose build pack, base directory "/").
+#
+# Coolify fills the SERVICE_PASSWORD_* variables with random values the first
+# time it reads this file, so no database password or JWT secret is ever typed
+# by hand or committed. Domains are set per service in Coolify:
+#   web    -> the public site, port 3001
+#   server -> the API, port 3000
+# Then set these in Coolify's environment variables:
+#   NEXT_PUBLIC_API_URL  = the API's public URL (baked into the web build)
+#   CORS_ORIGIN          = the website's public URL
+#   ADMIN_WHATSAPP_NUMBER (optional, see apps/server/README.md)
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vva
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: vva
+    volumes:
+      - vva-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vva -d vva"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://vva:${SERVICE_PASSWORD_POSTGRES}@db:5432/vva
+      DIRECT_URL: postgresql://vva:${SERVICE_PASSWORD_POSTGRES}@db:5432/vva
+      JWT_SECRET: ${SERVICE_PASSWORD_64_JWT}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3001}
+      ADMIN_WHATSAPP_NUMBER: ${ADMIN_WHATSAPP_NUMBER:-}
+      NODE_ENV: production
+      PORT: "3000"
+    volumes:
+      # Keeps the linked WhatsApp session across redeploys.
+      - vva-whatsapp:/app/apps/server/.wwebjs_auth
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3000}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      HOSTNAME: 0.0.0.0
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  vva-postgres:
+  vva-whatsapp:

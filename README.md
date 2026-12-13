@@ -75,6 +75,15 @@ pnpm -F reception exec tsc --noEmit
 pnpm -F web build
 ```
 
+## Deploying on Coolify
+
+`docker-compose.coolify.yaml` runs the website, the API and Postgres together. In Coolify, add a
+Docker Compose resource from this repo (branch `main`, base directory `/`, compose file
+`/docker-compose.coolify.yaml`). Coolify generates the Postgres password and `JWT_SECRET` itself.
+Then set the `web` domain (port 3001) and the `server` domain (port 3000), and set
+`NEXT_PUBLIC_API_URL` (the API's public URL) and `CORS_ORIGIN` (the website's public URL) in the
+resource's environment variables before deploying.
+
 ## UI customization (`apps/web`)
 
 React web apps in this stack share shadcn/ui primitives through `packages/ui`.
